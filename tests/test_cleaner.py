@@ -3,7 +3,7 @@ import pandas as pd
 from business_data_analyzer.cleaner import remove_duplicates
 from business_data_analyzer.cleaner import drop_missing_values
 from business_data_analyzer.cleaner import fill_missing_values
-
+from business_data_analyzer.cleaner import convert_date_column
 
 def test_remove_duplicates():
     data = {
@@ -42,3 +42,18 @@ def test_fill_missing_values():
     assert df.isnull().sum().sum() == 2
     assert df_filled.loc[1, 'A'] == 0
     assert df_filled.loc[1, 'B'] == 0
+
+def test_convert_date_column():
+    data = {
+        'date': ['2021-01-01', '2021-02-01', 'invalid_date'],
+        'value': [10, 20, 30]
+    }
+    df = pd.DataFrame(data)
+    df_converted = convert_date_column(df, 'date')
+    
+    assert isinstance(df_converted, pd.DataFrame)
+    assert df_converted['date'].dtype == 'datetime64[us]'
+    assert df['date'].dtype == 'str'
+    assert df_converted.shape == df.shape
+    assert pd.isnull(df_converted.loc[2, 'date'])  # The invalid date should be NaT
+    assert df.loc[2, 'date'] == 'invalid_date'
