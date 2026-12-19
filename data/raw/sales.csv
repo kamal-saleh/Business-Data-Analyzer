@@ -1,0 +1,6 @@
+order_id	order_date	customer_id	region	product	quantity	unit_price
+1001	2026-01-05	C101	Cairo	Laptop	2	25000
+1002	2026-01-06	C102	Giza	Mouse	5	350
+1003	2026-01-07	C103	Alexandria	Keyboard	3	1200
+1004	2026-01-08	C101	Cairo	Monitor	1	6500
+1005	2026-01-09	C104	Giza	Laptop	1	25000
