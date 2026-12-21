@@ -1,5 +1,4 @@
 
-
 def add_total_amount(df):
     if 'quantity' not in df.columns or 'unit_price' not in df.columns:
         raise ValueError("DataFrame must contain 'quantity' and 'unit_price' columns.")
