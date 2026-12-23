@@ -1,0 +1,6 @@
+BUSINESS DATA ANALYZER
+SUMMARY REPORT
+
+Total Revenue: 86850
+Total Orders: 5
+Average Order Value: 17370.0
