@@ -2,7 +2,7 @@
 
 A modular Python console application for loading, inspecting, cleaning, analyzing, and reporting sales data.
 
-> **Project status:** V1.0 final validation and release preparation
+> **Project status:** v1.0.0 released
 
 ## Overview
 
@@ -149,7 +149,7 @@ Running `main.py` generates these files:
 
 ## Versioning
 
-Completed milestones are tracked with version tags and GitHub Releases. The target release for this milestone is `v1.0.0`.
+Completed milestones are tracked with version tags and GitHub Releases. This milestone was released as `v1.0.0`.
 
 ---
 
