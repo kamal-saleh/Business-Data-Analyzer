@@ -16,8 +16,8 @@ df = load_csv("data/raw/sales.csv")
 inspect_data(df)
 
 df = remove_duplicates(df)
-df = drop_missing_values(df)
 df = convert_date_column(df, 'order_date')
+df = drop_missing_values(df)
 df = add_total_amount(df)
 df = add_date_parts(df)
 

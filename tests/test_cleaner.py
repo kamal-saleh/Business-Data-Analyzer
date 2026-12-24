@@ -57,3 +57,25 @@ def test_convert_date_column():
     assert df_converted.shape == df.shape
     assert pd.isnull(df_converted.loc[2, 'date'])  # The invalid date should be NaT
     assert df.loc[2, 'date'] == 'invalid_date'
+
+def test_convert_and_drop_invalid_dates():
+    data = {
+        'order_date': ['2026-01-10', 'invalid_date', '2026-01-12'],
+        'quantity': [2, 3, 4]
+    }
+
+    df = pd.DataFrame(data)
+    df_original = df.copy()
+
+    converted_df = convert_date_column(df, 'order_date')
+    result_df = drop_missing_values(converted_df)
+
+    assert isinstance(result_df, pd.DataFrame)
+    assert len(result_df) == 2 #Rows
+    assert result_df.shape[1] == 2 #Columns
+    assert len(result_df.columns) == 2 #Columns
+    assert result_df['order_date'].notna().all()
+    assert result_df['order_date'].dt.strftime('%Y-%m-%d').tolist() == [
+    '2026-01-10', '2026-01-12'
+    ]
+    assert df.equals(df_original)
